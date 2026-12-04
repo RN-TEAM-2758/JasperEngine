@@ -1,0 +1,12 @@
+name: Jasper APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/build.sh android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jasper-apk
+          path: build/android/**/*.apk
